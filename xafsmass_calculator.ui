@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>XASCalculatorWindow</class>
+ <widget class="QMainWindow" name="XASCalculatorWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>665</height>
+   </rect>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1200</width>
+    <height>665</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>XAFSmass</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QGroupBox { font-size: 12pt; font-weight: 700; margin-top: 12px; padding-top: 8px; } QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; } QLabel { font-size: 10pt; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QVBoxLayout" name="leftLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QGroupBox" name="sampleGroup">
+        <property name="title">
+         <string>Sample</string>
+        </property>
+        <layout class="QFormLayout" name="sampleForm">
+         <property name="labelAlignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+         <property name="formAlignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+         </property>
+         <property name="horizontalSpacing">
+          <number>10</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>2</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="compoundLabel">
+           <property name="text">
+            <string>Compound Formula</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="compound">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <property name="placeholderText">
+            <string>e.g., Fe2O3</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="compoundDensityLabel">
+           <property name="text">
+            <string>Compound Density (g/cm3)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="compound_density">
+           <property name="placeholderText">
+            <string>e.g., 5.24</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="elementLabel">
+           <property name="text">
+            <string>Element</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLineEdit" name="element">
+           <property name="placeholderText">
+            <string>e.g., Fe</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="edgeEnergyLabel">
+           <property name="text">
+            <string>Absorption Edge (eV)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="sampleAreaLabel">
+           <property name="text">
+            <string>Sample Area (cm2)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QDoubleSpinBox" name="sample_area">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="decimals">
+            <number>5</number>
+           </property>
+           <property name="minimum">
+            <double>0.000100000000000</double>
+           </property>
+           <property name="maximum">
+            <double>100000.000000000000000</double>
+           </property>
+           <property name="value">
+            <double>1.327300000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="pelletDiameterLabel">
+           <property name="text">
+            <string>Pellet Diameter (mm)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QDoubleSpinBox" name="pellet_diameter">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="decimals">
+            <number>3</number>
+           </property>
+           <property name="minimum">
+            <double>0.001000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>10000.000000000000000</double>
+           </property>
+           <property name="value">
+            <double>13.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLineEdit" name="edge_energy">
+           <property name="placeholderText">
+            <string>e.g., 7112</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="diluentGroup">
+        <property name="title">
+         <string>Diluent (Optional)</string>
+        </property>
+        <layout class="QFormLayout" name="diluentForm">
+         <property name="labelAlignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+         <property name="horizontalSpacing">
+          <number>10</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>2</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="diluentFormulaLabel">
+           <property name="text">
+            <string>Diluent Formula</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="diluent_formula"/>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="diluentDensityLabel">
+           <property name="text">
+            <string>Diluent Density (g/cm3)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLineEdit" name="diluent_density">
+           <property name="text">
+            <string>2.10</string>
+           </property>
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="desiredGroup">
+        <property name="title">
+         <string>Desired Parameters</string>
+        </property>
+        <layout class="QFormLayout" name="desiredForm">
+         <property name="labelAlignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+         <property name="horizontalSpacing">
+          <number>10</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>2</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="relativeDensityLabel">
+           <property name="text">
+            <string>Relative Density (%)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QWidget" name="relativeDensityRow" native="true">
+           <layout class="QHBoxLayout" name="relativeDensityLayout">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QDoubleSpinBox" name="relative_density">
+              <property name="buttonSymbols">
+                <enum>QAbstractSpinBox::UpDownArrows</enum>
+              </property>
+               <property name="readOnly">
+                <bool>false</bool>
+               </property>
+              <property name="decimals">
+                <number>0</number>
+              </property>
+              <property name="minimum">
+                <double>10.000000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>100.000000000000000</double>
+              </property>
+              <property name="singleStep">
+               <double>10.000000000000000</double>
+              </property>
+              <property name="value">
+               <double>100.000000000000000</double>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="mixed_density_display">
+              <property name="styleSheet">
+               <string notr="true">color: #3b536b; font-weight: 600;</string>
+              </property>
+              <property name="text">
+               <string>— g/cm3</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="sampleThicknessLabel">
+           <property name="text">
+            <string>Sample Thickness (μm)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QDoubleSpinBox" name="sample_thickness">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="minimum">
+            <double>0.000000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>1000000.000000000000000</double>
+           </property>
+           <property name="value">
+            <double>1000.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="edgeStepLabel">
+           <property name="text">
+             <string>Element Edge Step (Δμt)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QDoubleSpinBox" name="edge_step">
+           <property name="buttonSymbols">
+            <enum>QAbstractSpinBox::NoButtons</enum>
+           </property>
+           <property name="decimals">
+            <number>4</number>
+           </property>
+           <property name="minimum">
+            <double>0.000100000000000</double>
+           </property>
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="value">
+            <double>1.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="resultsGroup">
+        <property name="title">
+         <string>Results</string>
+        </property>
+        <layout class="QFormLayout" name="resultsForm">
+         <property name="labelAlignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+         <property name="horizontalSpacing">
+          <number>10</number>
+         </property>
+         <property name="verticalSpacing">
+          <number>2</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="massCompoundLabel">
+           <property name="text">
+            <string>Mass of Compound (mg)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="result_compound_mass">
+           <property name="text">
+            <string>—</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="massDiluentLabel">
+           <property name="text">
+            <string>Mass of Diluent (mg)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="result_diluent_mass">
+           <property name="text">
+            <string>—</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="massConcentrationLabel">
+           <property name="text">
+            <string>Mass Concentration (%)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="result_concentration">
+           <property name="text">
+            <string>—</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="totalMassLabel">
+           <property name="text">
+            <string>Total Mass (mg)</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLabel" name="result_total_mass">
+           <property name="text">
+            <string>—</string>
+           </property>
+          </widget>
+         </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="elementMassFractionLabel">
+            <property name="text">
+             <string>Element Mass Fraction (wt%)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLabel" name="result_element_mass_fraction">
+            <property name="text">
+             <string>—</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0" colspan="2">
+           <widget class="QWidget" name="transmissionRowWidget" native="true">
+            <layout class="QHBoxLayout" name="transmissionRowLayout">
+             <property name="leftMargin"><number>0</number></property>
+             <property name="topMargin"><number>0</number></property>
+             <property name="rightMargin"><number>0</number></property>
+             <property name="bottomMargin"><number>0</number></property>
+             <property name="spacing"><number>5</number></property>
+             <item>
+              <widget class="QLabel" name="transmissionLabel">
+               <property name="text"><string>Transmission</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="transBeforeLabel">
+               <property name="text"><string>Before Edge</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="result_transmission_before">
+               <property name="text"><string>—</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="transAfterLabel">
+               <property name="text"><string>After Edge</string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="result_transmission_after">
+               <property name="text"><string>—</string></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="actionButtonsWidget" native="true">
+        <property name="minimumSize"><size><width>430</width><height>74</height></size></property>
+        <property name="maximumSize"><size><width>430</width><height>74</height></size></property>
+        <layout class="QGridLayout" name="actionButtonsLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <property name="horizontalSpacing"><number>8</number></property>
+         <property name="verticalSpacing"><number>6</number></property>
+         <item row="0" column="0">
+          <widget class="QPushButton" name="calculate_button">
+           <property name="minimumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="maximumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="text"><string>Calculate</string></property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="output_button">
+           <property name="enabled"><bool>false</bool></property>
+           <property name="minimumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="maximumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="text"><string>Show OUTPUT</string></property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QPushButton" name="about_button">
+           <property name="minimumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="maximumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="text"><string>About</string></property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="quit_button">
+           <property name="minimumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="maximumSize"><size><width>211</width><height>34</height></size></property>
+           <property name="text"><string>Quit</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QWidget" name="rightPanel">
+      <property name="minimumSize"><size><width>730</width><height>0</height></size></property>
+      <property name="maximumSize"><size><width>730</width><height>16777215</height></size></property>
+      <layout class="QVBoxLayout" name="plotLayout">
+       <property name="leftMargin"><number>8</number></property>
+       <property name="topMargin"><number>8</number></property>
+       <property name="rightMargin"><number>8</number></property>
+       <property name="bottomMargin"><number>8</number></property>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

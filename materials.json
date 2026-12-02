@@ -1,0 +1,46 @@
+{
+  "compounds": [
+    {
+      "name": "Iron(III) oxide",
+      "formula": "Fe2O3",
+      "density_g_cm3": 5.24
+    },
+    {
+      "name": "Iron(II) oxide",
+      "formula": "FeO",
+      "density_g_cm3": 5.7
+    },
+    {
+      "name": "Iron(II) Iron(III) oxide",
+      "formula": "Fe3O4",
+      "density_g_cm3": 5.17
+    },
+    {
+      "name": "Iron(II) chloride",
+      "formula": "FeCl2",
+      "density_g_cm3": 3.16
+    },
+    {
+      "name": "Iron(III) chloride",
+      "formula": "FeCl3",
+      "density_g_cm3": 2.898
+    },
+    {
+      "name": "Iron",
+      "formula": "Fe",
+      "density_g_cm3": 7.874
+    },
+    {
+      "name": "Nickel",
+      "formula": "Ni",
+      "density_g_cm3": 8.908
+    }
+  ],
+  "diluents": [
+    {
+      "name": "Boron nitride",
+      "formula": "BN",
+      "density_g_cm3": 2.1
+    }
+  ]
+}

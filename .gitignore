@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+sources/
+rendered_oct_report/
+SHINE工程10月度工作报告(HSS)-张凯宇.docx
+XCOMmuDB/*
+!XCOMmuDB/README.md
