@@ -69,7 +69,10 @@ def parse_formula(formula):
     for symbol, number in tokens:
         if symbol not in ATOMIC_MASS:
             raise ValueError(f"Atomic mass for {symbol} is not in the built-in table.")
-        counts[symbol] = counts.get(symbol, 0) + int(number or "1")
+        count = int(number or "1")
+        if count <= 0:
+            raise ValueError("Element counts in a formula must be positive integers.")
+        counts[symbol] = counts.get(symbol, 0) + count
     return counts
 
 
@@ -290,7 +293,12 @@ class XASCalculator(QMainWindow):
         if choice == "None" or choice == "Add New…":
             return "", 0.0
         item = next((m for m in self.materials["diluents"] if m["name"] == choice), None)
-        return (item["formula"], float(item["density_g_cm3"])) if item else ("", 0.0)
+        if item is None:
+            return "", 0.0
+        density = float(item["density_g_cm3"])
+        if not math.isfinite(density) or density <= 0:
+            raise ValueError("Diluent density must be a finite number greater than zero.")
+        return item["formula"], density
 
     def _add_material(self, kind):
         chooser = AddMaterialDialog(kind, self)
@@ -371,7 +379,10 @@ class XASCalculator(QMainWindow):
         text = field.text().strip()
         if not text:
             raise ValueError(f"Please enter {label}.")
-        return float(text)
+        value = float(text)
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{label.capitalize()} must be a finite number greater than zero.")
+        return value
 
     @staticmethod
     def _edge_coeff(table, energy_keV, side):
